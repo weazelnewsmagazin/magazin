@@ -1,0 +1,43 @@
+WEAZEL NEWS MAGAZİN
+
+SİTEYİ AÇMAK
+Baslat.bat dosyasına çift tıkla. Site http://localhost:4173 adresinde açılır.
+Kapatmak için açılan siyah pencereyi kapat. (Bilgisayarda Node.js kurulu olmalı.)
+
+YENİ DERGİ EKLEMEK
+En kolayı: derginin PDF dosyasını site\dergiler klasörüne at, siteyi yenile. Bu kadar.
+Dosyanın adı derginin adı olur.
+
+Ad, sayı, tarih ve arka plan rengini kendin seçmek istersen PDF'i klasöre koy:
+
+  site\dergiler\sayi-5\
+      dergi.pdf
+      kapak.jpg      (isteğe bağlı, vitrin daha hızlı açılır)
+      bilgi.json     (isteğe bağlı)
+
+bilgi.json örneği:
+
+  {
+    "baslik": "Yılbaşı Özel",
+    "sayi": 5,
+    "tarih": "2027-01",
+    "renk": "#4d0610"
+  }
+
+PDF yerine sayfa resimleri de olur: klasöre 1.jpg, 2.jpg, 3.jpg ... diye koy.
+1.jpg ön kapak, son resim arka kapaktır. Bütün sayfalar aynı boyutta ve tek sayfa
+olmalı (yan yana iki sayfalık resim değil). Sayfa sayısı çift olursa arka kapak
+gerçek dergideki gibi tek başına kapanır.
+
+Dergiler tarihe göre sıralanır, en yeni olan başta durur ve "Yeni" etiketi alır.
+Bir dergiyi kaldırmak için klasörünü ya da PDF'ini sil.
+
+SİTE İNTERNETTE NASIL YAYINLANIR (GitHub Pages)
+Proje GitHub'a her gönderildiğinde site kendiliğinden yenilenir, bir iki dakika sürer.
+Dergi listesini GitHub kendisi çıkarır.
+
+Dergiyi bilgisayarına dokunmadan da ekleyebilirsin: GitHub'da site/dergiler klasörünü aç,
+"Add file > Upload files" ile PDF'i ya da sayı klasörünü sürükle, "Commit changes" de.
+GitHub'ın sitesinden yüklenen bir dosya en fazla 25 MB olabilir.
+
+localhost adresi yalnızca senin bilgisayarında çalışır, başkasına onu gönderme.

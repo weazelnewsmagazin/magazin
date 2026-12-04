@@ -1,0 +1,4 @@
+node_modules/
+tasarim/onizleme/
+# yayın sırasında ve Baslat.bat ile yeniden üretilir
+site/dergiler/liste.js

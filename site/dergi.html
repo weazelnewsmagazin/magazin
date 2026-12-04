@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weazel News Magazin</title>
+<link rel="icon" href="simge.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..900;1,100..125,400..900&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body class="okuyucu">
+<header class="ust">
+  <a href="index.html"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg>Tüm sayılar</a>
+  <h1 id="baslik"></h1>
+</header>
+<main class="sahne" id="sahne">
+  <div class="buyutec" id="buyutec"><div class="kitap" id="kitap"></div></div>
+  <div class="durum" id="durum" role="status"><p>Dergi açılıyor…</p></div>
+  <div class="surukle" id="surukle" hidden></div>
+  <button class="ok geri" data-is="geri" disabled aria-label="Önceki sayfa"><svg class="i" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+  <button class="ok ileri" data-is="ileri" disabled aria-label="Sonraki sayfa"><svg class="i" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  <div class="kucukler" id="kucukler" hidden></div>
+  <div class="rakamlar" id="rakamlar" role="group" aria-label="Rakam seç" hidden></div>
+  <div class="bilgi" id="bilgi" role="status" hidden></div>
+</main>
+<nav class="cubuk" aria-label="Okuma araçları">
+  <button class="dar" data-is="geri" disabled aria-label="Önceki sayfa"><svg class="i" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+  <output id="sayac">&nbsp;</output>
+  <button class="dar" data-is="ileri" disabled aria-label="Sonraki sayfa"><svg class="i" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+  <button data-is="kucuk" aria-pressed="false" aria-label="Bütün sayfalar" title="Bütün sayfalar"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z"/></svg></button>
+  <button data-is="buyut" aria-pressed="false" aria-label="Yakınlaştır" title="Yakınlaştır"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.500"/><path d="m15.500 15.500 5 5M10.500 8v5M8 10.500h5"/></svg></button>
+  <button data-is="ses" aria-pressed="true" aria-label="Sayfa sesi" title="Sayfa sesi"><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="acik" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="kapali" d="m16.500 9.500 5 5m0-5-5 5"/></svg></button>
+  <button data-is="baglanti" aria-label="Bağlantıyı kopyala" title="Bağlantıyı kopyala"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3.300-3.300A4 4 0 0 0 13.300 5L12 6.300M14 10a4 4 0 0 0-5.700 0L5 13.300A4 4 0 0 0 10.700 19l1.300-1.300"/></svg></button>
+  <button data-is="tam" aria-pressed="false" aria-label="Tam ekran" title="Tam ekran"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+<script src="dergiler/liste.js"></script>
+<script src="ortak.js"></script>
+<script src="kutuphane/page-flip.browser.js"></script>
+<script src="okuyucu.js"></script>
+<script src="sudoku.js"></script>
+<script src="kelime-avi.js"></script>
+</body>
+</html>

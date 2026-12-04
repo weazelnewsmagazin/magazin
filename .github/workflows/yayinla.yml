@@ -1,0 +1,33 @@
+# main dalına gelen her değişiklikte dergi listesini yeniler ve siteyi GitHub Pages'te yayınlar
+name: Siteyi yayınla
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # tarihi yazılmamış dergilerin eklenme tarihi geçmişten okunur
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node sunucu.mjs --liste
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: yayin
+        uses: actions/deploy-pages@v4
