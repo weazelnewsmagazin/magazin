@@ -7,7 +7,7 @@ import * as S from './sahneler.mjs';
 import { fileURLToPath } from 'node:url';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 fs.mkdirSync('onizleme', { recursive: true });
-const HEDEF = path.resolve('../site/dergiler');
+const HEDEF = path.resolve('../dergiler');
 
 const sayilar = [
  { id: 'sayi-4-vinewood-geceleri', pdf: true, baslik: 'Vinewood Geceleri', sayi: 4, tarih: '2026-12', ay: 'Aralık 2026', masa: '#2b0b5c', ana: '#8f1d7c', acik: '#fff0f3', vurgu: '#ffb04f', logo: '#fff', yazi: '#fff', font: 'Bodoni Moda', fw: 800, sahne: S.gece(), bant: 455, kapakYer: 'orta',

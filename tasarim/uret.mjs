@@ -1,4 +1,4 @@
-// tasarim/<sayı>/sayfalar.html içindeki her <section>'ı site/dergiler/<sayı>/1.jpg, 2.jpg ... olarak yazar.
+// tasarim/<sayı>/sayfalar.html içindeki her <section>'ı dergiler/<sayı>/1.jpg, 2.jpg ... olarak yazar.
 //   node uret.mjs los-santostan-haberler
 // tasarim/<sayı>/bilgi.json da aynen kopyalanır.
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ if (!/^[\w-]+$/.test(ad) || !fs.existsSync(path.join(kaynak, 'sayfalar.html'))) 
   console.error('Kullanım: node uret.mjs <sayı klasörü>');
   process.exit(1);
 }
-const hedef = path.join(BURASI, '../site/dergiler', ad);
+const hedef = path.join(BURASI, '../dergiler', ad);
 fs.mkdirSync(hedef, { recursive: true });
 
 const tarayici = await chromium.launch({ channel: 'chrome' });
@@ -51,4 +51,4 @@ bilgi.av = await s.$$eval('section', l => l.flatMap((e, i) => [...e.querySelecto
 }))[0]);
 fs.writeFileSync(path.join(hedef, 'bilgi.json'), JSON.stringify(bilgi, null, 2) + '\n');
 await tarayici.close();
-console.log(`${sayfalar.length} sayfa yazıldı: site/dergiler/${ad}`);
+console.log(`${sayfalar.length} sayfa yazıldı: dergiler/${ad}`);

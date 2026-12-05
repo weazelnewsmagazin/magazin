@@ -1,4 +1,5 @@
-# main dalına gelen her değişiklikte dergi listesini yeniler ve siteyi GitHub Pages'te yayınlar
+# Pages ayarı "GitHub Actions" ise siteyi yayınlar. Ayar "Deploy from a branch" ise GitHub depoyu
+# kendisi yayınlar; iki yayın birbirini ezmesin diye burada bir şey yapılmaz.
 name: Siteyi yayınla
 on:
   push:
@@ -12,7 +13,18 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  ayar:
+    runs-on: ubuntu-latest
+    outputs:
+      tur: ${{ steps.bak.outputs.tur }}
+    steps:
+      - id: bak
+        run: echo "tur=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
   yayinla:
+    needs: ayar
+    if: needs.ayar.outputs.tur == 'workflow'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -28,6 +40,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
       - id: yayin
         uses: actions/deploy-pages@v4

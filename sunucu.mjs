@@ -1,13 +1,13 @@
 // Dergileri tarar, listeyi yazar ve siteyi bilgisayarında açar.
 //   node sunucu.mjs          -> siteyi http://localhost:4173 adresinde çalıştırır
-//   node sunucu.mjs --liste  -> yalnızca site/dergiler/liste.js dosyasını yeniler
+//   node sunucu.mjs --liste  -> yalnızca dergiler/liste.js dosyasını yeniler
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const KOK = path.join(path.dirname(fileURLToPath(import.meta.url)), 'site');
+const KOK = path.dirname(fileURLToPath(import.meta.url));
 const DERGILER = path.join(KOK, 'dergiler');
 const PORT = Number(process.env.PORT) || 4173;
 const RESIM = /\.(jpe?g|png|webp|avif|gif)$/i;

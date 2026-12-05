@@ -5,12 +5,12 @@ Baslat.bat dosyasına çift tıkla. Site http://localhost:4173 adresinde açıl�
 Kapatmak için açılan siyah pencereyi kapat. (Bilgisayarda Node.js kurulu olmalı.)
 
 YENİ DERGİ EKLEMEK
-En kolayı: derginin PDF dosyasını site\dergiler klasörüne at, siteyi yenile. Bu kadar.
+En kolayı: derginin PDF dosyasını dergiler klasörüne at, siteyi yenile. Bu kadar.
 Dosyanın adı derginin adı olur.
 
 Ad, sayı, tarih ve arka plan rengini kendin seçmek istersen PDF'i klasöre koy:
 
-  site\dergiler\sayi-5\
+  dergiler\sayi-5\
       dergi.pdf
       kapak.jpg      (isteğe bağlı, vitrin daha hızlı açılır)
       bilgi.json     (isteğe bağlı)
@@ -34,10 +34,7 @@ Bir dergiyi kaldırmak için klasörünü ya da PDF'ini sil.
 
 SİTE İNTERNETTE NASIL YAYINLANIR (GitHub Pages)
 Proje GitHub'a her gönderildiğinde site kendiliğinden yenilenir, bir iki dakika sürer.
-Dergi listesini GitHub kendisi çıkarır.
-
-Dergiyi bilgisayarına dokunmadan da ekleyebilirsin: GitHub'da site/dergiler klasörünü aç,
-"Add file > Upload files" ile PDF'i ya da sayı klasörünü sürükle, "Commit changes" de.
-GitHub'ın sitesinden yüklenen bir dosya en fazla 25 MB olabilir.
+Yeni dergi ekleyince göndermeden önce Baslat.bat ile siteyi bir kez aç: raftaki dergilerin
+listesi (dergiler\liste.js) o sırada yenilenir, onu da birlikte gönder.
 
 localhost adresi yalnızca senin bilgisayarında çalışır, başkasına onu gönderme.
