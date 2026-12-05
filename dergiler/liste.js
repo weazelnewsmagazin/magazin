@@ -8,7 +8,7 @@ window.DERGILER_LISTESI = [
   "renk": "#241530",
   "sudoku": {
    "sayfa": 10,
-   "soru": "807009200401302008520008007010083006000010000200960030100800079300704601009500804",
+   "soru": "400375060300000008206098500050004187000000000713500020007820601600000002020967004",
    "yer": [
     5.484,
     14.651,
@@ -109,18 +109,18 @@ window.DERGILER_LISTESI = [
     }
    ]
   },
-  "kapak": "dergiler/los-santostan-haberler/1.jpg",
+  "kapak": "dergiler/los-santostan-haberler/1.jpg?v=d2b0ad18",
   "sayfalar": [
-   "dergiler/los-santostan-haberler/1.jpg",
-   "dergiler/los-santostan-haberler/2.jpg",
-   "dergiler/los-santostan-haberler/3.jpg",
-   "dergiler/los-santostan-haberler/4.jpg",
-   "dergiler/los-santostan-haberler/5.jpg",
-   "dergiler/los-santostan-haberler/6.jpg",
-   "dergiler/los-santostan-haberler/7.jpg",
-   "dergiler/los-santostan-haberler/8.jpg",
-   "dergiler/los-santostan-haberler/9.jpg",
-   "dergiler/los-santostan-haberler/10.jpg"
+   "dergiler/los-santostan-haberler/1.jpg?v=d2b0ad18",
+   "dergiler/los-santostan-haberler/2.jpg?v=3130d188",
+   "dergiler/los-santostan-haberler/3.jpg?v=63128626",
+   "dergiler/los-santostan-haberler/4.jpg?v=817fd400",
+   "dergiler/los-santostan-haberler/5.jpg?v=467b0edc",
+   "dergiler/los-santostan-haberler/6.jpg?v=b8365773",
+   "dergiler/los-santostan-haberler/7.jpg?v=52b5836b",
+   "dergiler/los-santostan-haberler/8.jpg?v=49afe4ab",
+   "dergiler/los-santostan-haberler/9.jpg?v=1dbab35a",
+   "dergiler/los-santostan-haberler/10.jpg?v=8947afce"
   ]
  }
 ];

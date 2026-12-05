@@ -4,6 +4,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -13,6 +14,8 @@ const PORT = Number(process.env.PORT) || 4173;
 const RESIM = /\.(jpe?g|png|webp|avif|gif)$/i;
 const dogal = new Intl.Collator('tr', { numeric: true, sensitivity: 'base' }).compare;
 const adres = (...p) => ['dergiler', ...p].map(encodeURIComponent).join('/');
+// Resim değişince adresi de değişir, tarayıcı eskisini göstermez
+const resim = (...p) => `${adres(...p)}?v=${createHash('md5').update(fs.readFileSync(path.join(DERGILER, ...p))).digest('hex').slice(0, 8)}`;
 const duzelt = ad => ad.replace(/[-_\s]+/g, ' ').trim().replace(/(^|\s)(\S)/g, (_, b, h) => b + h.toLocaleUpperCase('tr'));
 
 // Tarihi yazılmamış dergi: GitHub'a eklendiği ay, henüz eklenmediyse dosyanın ayı
@@ -59,8 +62,8 @@ function listeYaz() {
       renk: bilgi.renk,
       sudoku: bilgi.sudoku,
       av: bilgi.av,
-      kapak: kapak ? adres(g.name, kapak) : pdf ? undefined : adres(g.name, sayfalar[0]),
-      ...(pdf ? { pdf: adres(g.name, pdf) } : { sayfalar: sayfalar.map(s => adres(g.name, s)) }),
+      kapak: kapak ? resim(g.name, kapak) : pdf ? undefined : resim(g.name, sayfalar[0]),
+      ...(pdf ? { pdf: adres(g.name, pdf) } : { sayfalar: sayfalar.map(s => resim(g.name, s)) }),
     });
   }
   // En yeni dergi başta
