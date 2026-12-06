@@ -157,7 +157,7 @@ ${etiketler({ ...b, adres: site && `${site}oku/${encodeURIComponent(d.id)}.html`
   // Site dosyaları ve dergi listesi değişince adresleri de değişir; tarayıcı eskisini önbellekten göstermez
   for (const sayfa of ['index.html', 'dergi.html']) {
     const yol = path.join(KOK, sayfa);
-    dosyaYaz(yol, fs.readFileSync(yol, 'utf8').replace(/(<(?:script|link)[^>]*?(?:src|href)=")([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g, (t, bas, d) => {
+    dosyaYaz(yol, fs.readFileSync(yol, 'utf8').replace(/(<(?:script|link)\b[^>]*?(?:src|href)=")([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g, (t, bas, d) => {
       try { return `${bas}${d}?v=${createHash('md5').update(fs.readFileSync(path.join(KOK, d))).digest('hex').slice(0, 8)}"`; } catch { return t; }
     }));
   }
