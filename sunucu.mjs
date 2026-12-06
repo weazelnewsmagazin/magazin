@@ -154,6 +154,13 @@ ${etiketler({ ...b, adres: site && `${site}oku/${encodeURIComponent(d.id)}.html`
   for (const d of kalan) if (d.endsWith('.html')) fs.rmSync(path.join(OKU, d));
   // Vitrin ve okuyucu, linkinde sayı adı olsa da en yeni sayıyı gösterir; o adres de çalışsın diye
   const yeni = liste[0] && bilgiler(liste[0]);
+  // Site dosyaları ve dergi listesi değişince adresleri de değişir; tarayıcı eskisini önbellekten göstermez
+  for (const sayfa of ['index.html', 'dergi.html']) {
+    const yol = path.join(KOK, sayfa);
+    dosyaYaz(yol, fs.readFileSync(yol, 'utf8').replace(/(<(?:script|link)[^>]*?(?:src|href)=")([\w./-]+\.(?:js|css))(?:\?v=\w+)?"/g, (t, bas, d) => {
+      try { return `${bas}${d}?v=${createHash('md5').update(fs.readFileSync(path.join(KOK, d))).digest('hex').slice(0, 8)}"`; } catch { return t; }
+    }));
+  }
   etiketKoy('index.html', etiketler({ baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin\'in bütün sayıları. Kapağa tıkla, sayfalarını çevirerek oku.', resim: yeni?.resim, olcu: yeni?.olcu, adres: site }));
   etiketKoy('dergi.html', etiketler({ ...(yeni || { baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin' }), adres: '' }));
 }

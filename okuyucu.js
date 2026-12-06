@@ -1,6 +1,9 @@
 const $ = id => document.getElementById(id);
 const dugme = is => document.querySelectorAll(`[data-is=${is}]`);
-const dergi = DERGILER.find(d => d.id === new URLSearchParams(location.search).get('d'));
+// Adreste sayı yoksa (ör. yalnızca dergi.html) en yeni sayı açılır
+const istenenId = new URLSearchParams(location.search).get('d');
+const dergi = istenenId ? DERGILER.find(d => d.id === istenenId) : DERGILER[0];
+if (dergi && !istenenId) history.replaceState(null, '', `?d=${encodeURIComponent(dergi.id)}${location.hash}`);
 const azHareket = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 let sayfaSayisi = 0, oran = .72, pdf = null;
