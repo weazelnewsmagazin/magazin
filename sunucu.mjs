@@ -60,6 +60,7 @@ function listeYaz() {
       sayi: bilgi.sayi,
       tarih: String(bilgi.tarih || eklenme(yol)),
       renk: bilgi.renk,
+      aciklama: bilgi.aciklama,
       sudoku: bilgi.sudoku,
       av: bilgi.av,
       kapak: kapak ? resim(g.name, kapak) : pdf ? undefined : resim(g.name, sayfalar[0]),
@@ -71,7 +72,76 @@ function listeYaz() {
   const icerik = '// Bu dosyayı elle değiştirme, sunucu.mjs üretir.\nwindow.DERGILER_LISTESI = ' + JSON.stringify(liste, null, 1) + ';\n';
   const hedef = path.join(DERGILER, 'liste.js');
   if (!fs.existsSync(hedef) || fs.readFileSync(hedef, 'utf8') !== icerik) fs.writeFileSync(hedef, icerik);
+  onizlemeYaz(liste);
   return liste;
+}
+
+// Discord, WhatsApp gibi yerlerde link atılınca kapak ve başlık görünsün diye her sayfaya önizleme etiketleri yazılır.
+// Bu uygulamalar sayfadaki kodu çalıştırmaz, o yüzden her sayı için oku/<sayı>.html diye ayrı bir sayfa da üretilir.
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const kacir = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+function siteAdresi() {
+  if (process.env.SITE_ADRESI) return process.env.SITE_ADRESI.replace(/\/?$/, '/');
+  try {
+    const u = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: KOK, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const m = /github\.com[:/]([^/]+)\/(.+?)(\.git)?$/.exec(u);
+    if (m) return m[2].toLowerCase() === `${m[1]}.github.io`.toLowerCase() ? `https://${m[1].toLowerCase()}.github.io/` : `https://${m[1].toLowerCase()}.github.io/${m[2]}/`;
+  } catch {}
+  return '';
+}
+function etiketler({ baslik, aciklama, resim, adres }) {
+  return [
+    ['og:type', 'website'], ['og:site_name', 'Weazel News Magazin'], ['og:title', baslik], ['og:description', aciklama],
+    ['og:url', adres], ['og:image', resim], ['og:locale', 'tr_TR'], ['twitter:card', resim ? 'summary_large_image' : 'summary'],
+  ].filter(e => e[1]).map(([k, v]) => `<meta ${k.startsWith('og') ? 'property' : 'name'}="${k}" content="${kacir(v)}">`)
+    .concat(`<meta name="description" content="${kacir(aciklama)}">`, '<meta name="theme-color" content="#c9102b">').join('\n');
+}
+function dosyaYaz(yol, icerik) {
+  if (!fs.existsSync(yol) || fs.readFileSync(yol, 'utf8') !== icerik) fs.writeFileSync(yol, icerik);
+}
+function etiketKoy(dosya, etiket) {
+  const yol = path.join(KOK, dosya), eski = fs.readFileSync(yol, 'utf8');
+  const blok = `<!-- önizleme: sunucu.mjs yazar -->\n${etiket}\n<!-- /önizleme -->`;
+  dosyaYaz(yol, /<!-- önizleme[\s\S]*?<!-- \/önizleme -->/.test(eski) ? eski.replace(/<!-- önizleme[\s\S]*?<!-- \/önizleme -->/, () => blok) : eski.replace('<link rel="icon"', `${blok}\n<link rel="icon"`));
+}
+function onizlemeYaz(liste) {
+  const site = siteAdresi();
+  const tarih = t => { const m = /^(\d{4})-(\d{2})/.exec(t || ''); return m ? `${AYLAR[+m[2] - 1]} ${m[1]}` : t || ''; };
+  const bilgiler = d => {
+    const alt = [d.sayi && `Sayı ${d.sayi}`, tarih(d.tarih)].filter(Boolean).join(', ');
+    return {
+      baslik: d.baslik,
+      aciklama: d.aciklama || `Weazel News Magazin${alt ? `, ${alt}` : ''}. Sayfalarını çevirerek oku.`,
+      resim: site && d.kapak ? site + d.kapak : '',
+    };
+  };
+  const OKU = path.join(KOK, 'oku');
+  fs.mkdirSync(OKU, { recursive: true });
+  const kalan = new Set(fs.readdirSync(OKU));
+  for (const d of liste) {
+    const ad = `${d.id}.html`, b = bilgiler(d), hedef = `../dergi.html?d=${encodeURIComponent(d.id)}`;
+    kalan.delete(ad);
+    dosyaYaz(path.join(OKU, ad), `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${kacir(b.baslik)} | Weazel News Magazin</title>
+${etiketler({ ...b, adres: site && `${site}oku/${encodeURIComponent(d.id)}.html` })}
+<link rel="icon" href="../simge.svg">
+<script>location.replace(${JSON.stringify(hedef).replace(/</g, '\u003c')} + location.hash)</script>
+</head>
+<body style="background:#1c0306;color:#fff;font:18px system-ui;text-align:center;padding:40px">
+<a href="${kacir(hedef)}" style="color:#fff">${kacir(b.baslik)} dergisini aç</a>
+</body>
+</html>
+`);
+  }
+  for (const d of kalan) if (d.endsWith('.html')) fs.rmSync(path.join(OKU, d));
+  // Vitrin ve okuyucu, linkinde sayı adı olsa da en yeni sayıyı gösterir; o adres de çalışsın diye
+  const yeni = liste[0] && bilgiler(liste[0]);
+  etiketKoy('index.html', etiketler({ baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin\'in bütün sayıları. Kapağa tıkla, sayfalarını çevirerek oku.', resim: yeni?.resim, adres: site }));
+  etiketKoy('dergi.html', etiketler({ ...(yeni || { baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin' }), adres: '' }));
 }
 
 const ilk = listeYaz();

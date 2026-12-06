@@ -249,7 +249,9 @@ const isler = {
     bilgi(sesAcik ? 'Sayfa sesi açık' : 'Sayfa sesi kapalı');
   },
   baglanti: async () => {
-    try { await navigator.clipboard.writeText(location.href); bilgi('Bu sayfanın bağlantısı kopyalandı'); }
+    // Bu adres Discord gibi yerlerde kapağıyla görünür
+    const adres = new URL(`oku/${encodeURIComponent(dergi.id)}.html${location.hash}`, location.href).href;
+    try { await navigator.clipboard.writeText(adres); bilgi('Derginin bağlantısı kopyalandı'); }
     catch { bilgi('Kopyalanamadı. Adres çubuğundaki bağlantıyı kullan.'); }
   },
   tam: async () => {
