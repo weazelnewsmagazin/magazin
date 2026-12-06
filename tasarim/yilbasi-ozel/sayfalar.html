@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Yılbaşı Özel</title>
+<!-- Her <section> bir dergi sayfasıdır (620x860). "node uret.mjs yilbasi-ozel" ile siteye yazılır. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Caveat+Brush&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=block">
+<style>
+:root{--gece:#0a1430;--kirmizi:#d3122a;--buz:#eaf1fb;--altin:#f4c443;--cam:#0e5a3a;--siyah:#0c0a0d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:620px;font:17px/1.5 Archivo;color:var(--siyah)}
+section{position:relative;width:620px;height:860px;overflow:hidden;background:#fff}
+img{display:block}
+.no{position:absolute;bottom:22px;font-size:13px;font-weight:600}
+.no b{font-size:18px;font-weight:900}
+.kar{position:absolute;inset:0;pointer-events:none}
+
+/* ---- 1: kapak. Gece mavisi, kar, sokak lambalarının sarısı ---- */
+.kapak{background:var(--gece);color:#fff}
+.kapak .foto{position:absolute;left:0;top:218px;width:620px;height:530px;object-fit:cover;object-position:51% 70%}
+.kapak .ust{position:absolute;left:0;right:0;top:218px;height:170px;background:linear-gradient(var(--gece),rgb(10 20 48/0))}
+.kapak .alt{position:absolute;left:0;right:0;top:560px;height:190px;background:linear-gradient(rgb(10 20 48/0),var(--gece) 92%)}
+.kapak .logo{position:absolute;top:34px;left:-4px;width:620px;text-align:center;font:italic 900 131px/1 Archivo;letter-spacing:-.035em}
+.kapak .bilgi{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:15px;font-weight:700;line-height:1.3}
+.kapak h1{position:absolute;left:0;right:0;top:172px;text-align:center;font:italic 700 74px/1 "Playfair Display";color:var(--altin);letter-spacing:-.01em;white-space:nowrap;text-shadow:0 3px 18px rgb(10 20 48/.8)}
+.kapak .bant{position:absolute;left:0;right:0;top:722px;height:24px;background:repeating-linear-gradient(118deg,var(--kirmizi) 0 22px,#fff 22px 44px)}
+.kapak .basliklar{position:absolute;left:30px;right:30px;top:762px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;font-size:14px;font-weight:600;line-height:1.25}
+.kapak .basliklar b{display:block;font:400 25px/1.05 Anton;text-transform:uppercase;color:var(--altin);margin-bottom:4px}
+.kapak .yan{position:absolute;right:26px;top:276px;width:128px;text-align:right;font-size:14px;font-weight:700;line-height:1.2;text-shadow:0 2px 10px rgb(10 20 48/.9)}
+.kapak .yan b{display:block;font:400 30px/1.02 Anton;text-transform:uppercase;margin-bottom:5px}
+
+/* ---- 2-3: karlı park. Buz mavisi, palmiyeler ---- */
+.park{background:var(--buz);color:var(--gece)}
+.park .foto{position:absolute;top:0;left:0;width:1240px;max-width:none;height:530px;object-fit:cover;object-position:50% 60%}
+.park.iki .foto{left:-620px}
+.park .sis{position:absolute;left:0;right:0;top:400px;height:131px;background:linear-gradient(rgb(234 241 251/0),var(--buz))}
+.park h2{position:absolute;left:30px;top:482px;font:400 104px/1 Anton;text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap}
+.park h2 i{display:block;font:italic 700 43px/1.1 "Playfair Display";text-transform:none;color:var(--kirmizi);letter-spacing:0;margin-top:2px}
+.park .yazi{position:absolute;left:34px;right:34px;top:664px;font-size:17px;line-height:1.45;font-weight:500}
+.park .yazi p+p{margin-top:8px}
+.park .rapor{position:absolute;left:30px;top:548px;width:286px;background:var(--gece);color:#fff;padding:18px 20px 16px}
+.park .rapor h3{font:400 28px/1.1 Anton;text-transform:uppercase;color:var(--altin)}
+.park .rapor dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:10px;font-size:15px;line-height:1.25}
+.park .rapor dt{font-weight:800}
+.park .rapor dd{font-weight:500}
+.park .kucuk{position:absolute;left:338px;top:504px;width:256px;background:#fff;padding:10px 10px 0;height:226px;transform:rotate(3deg);box-shadow:6px 8px 0 rgb(10 20 48/.18)}
+.park .kucuk img{width:236px;height:166px;object-fit:cover;object-position:62% 50%}
+.park .kucuk p{font:400 24px/1 "Caveat Brush";text-align:center;margin-top:12px}
+.park .sag-yazi{position:absolute;left:30px;right:34px;top:752px;font-size:16px;line-height:1.42;font-weight:500}
+
+/* ---- 4-5: LSPD. Gece, tepe lambalarının kırmızısı ve mavisi ---- */
+.lspd{background:var(--gece);color:#fff}
+.lspd .foto{position:absolute;left:0;top:0;width:620px;object-fit:cover}
+.lspd .isik{position:absolute;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--kirmizi) 50%,#2f6bff 50%)}
+.lspd h2{position:absolute;left:30px;font:400 62px/1.02 Anton;text-transform:uppercase;white-space:nowrap}
+.lspd h2 i{font-style:normal;color:#ff5a6e}
+.lspd h2 u{text-decoration:none;color:#6f9bff}
+.lspd .yazi{position:absolute;left:32px;right:32px;font-size:17px;line-height:1.45;font-weight:500}
+.lspd .yazi p+p{margin-top:8px}
+.lspd .tutanak{position:absolute;left:32px;right:32px;border:2px solid rgb(255 255 255/.5);padding:12px 16px;font-size:15px;line-height:1.35}
+.lspd .tutanak b{display:block;font:400 22px/1.2 Anton;color:var(--altin);text-transform:uppercase}
+
+/* ---- 6-7: parti. Pembe ışık, leopar elbise, altın ---- */
+.parti{--pembe:#ff4f9a;background:#16060f;color:#fff}
+.parti .foto{position:absolute;left:0;top:0;width:620px;object-fit:cover}
+.parti .golge{position:absolute;left:0;right:0;background:linear-gradient(rgb(22 6 15/0),#16060f 70%)}
+.parti h2{position:absolute;left:30px;font:400 92px/1 Anton;text-transform:uppercase;white-space:nowrap}
+.parti h2 i{display:block;font:italic 700 46px/1.15 "Playfair Display";text-transform:none;color:var(--pembe)}
+.parti .yazi{position:absolute;left:32px;right:32px;font-size:17px;line-height:1.45;font-weight:500}
+.parti .yazi p+p{margin-top:8px}
+.parti .liste{position:absolute;left:32px;right:32px;list-style:none;font-size:17px;font-weight:600;line-height:1.3}
+.parti .liste li{display:flex;gap:12px;align-items:baseline;margin-top:9px}
+.parti .liste li b{flex:none;width:34px;font:400 28px/1 Anton;color:var(--altin)}
+
+/* ---- 8-9: kış stili. Ayıcık kulak, kar, gün batımı moru ---- */
+.stil{--mor:#c9d4ff;background:#f4f1fa;color:var(--gece)}
+.stil .tam{position:absolute;inset:0;width:620px;height:860px;object-fit:cover;object-position:52% 50%}
+.stil .golge{position:absolute;left:0;right:0;top:470px;bottom:0;background:linear-gradient(rgb(10 20 48/0),rgb(10 20 48/.92) 55%)}
+.stil .etiket{position:absolute;left:30px;top:30px;background:#fff;color:var(--gece);font:400 22px/1 Anton;text-transform:uppercase;padding:9px 14px 8px;letter-spacing:.04em}
+.stil h2{position:absolute;left:30px;top:580px;color:#fff;font:400 76px/1 Anton;text-transform:uppercase;white-space:nowrap}
+.stil h2 i{display:block;font:italic 700 44px/1.1 "Playfair Display";text-transform:none;color:var(--altin)}
+.stil .not{position:absolute;left:32px;right:32px;top:722px;color:#fff;font-size:16px;line-height:1.42;font-weight:500}
+.stil .ust-foto{position:absolute;left:0;top:0;width:620px;height:428px;object-fit:cover;object-position:50% 62%}
+.stil .alt-foto{position:absolute;left:330px;top:452px;width:262px;height:196px;object-fit:cover;object-position:47% 60%;border:8px solid #fff;box-shadow:6px 8px 0 rgb(10 20 48/.15);transform:rotate(2deg)}
+.stil h3{position:absolute;left:30px;top:452px;width:290px;font:400 58px/1 Anton;text-transform:uppercase}
+.stil h3 i{display:block;font:italic 700 30px/1.15 "Playfair Display";text-transform:none;color:var(--kirmizi)}
+.stil .yazi{position:absolute;left:32px;width:280px;top:590px;font-size:16px;line-height:1.42;font-weight:500}
+.stil .yazi p+p{margin-top:8px}
+.stil .kutu{position:absolute;left:330px;top:676px;width:262px;font-size:15px;line-height:1.35;font-weight:500}
+.stil .kutu b{display:block;font:400 24px/1.1 "Caveat Brush";color:var(--kirmizi);font-size:28px}
+
+/* ---- 10: arka kapak, bulmaca ---- */
+.bulmaca{color:var(--siyah)}
+.bulmaca header{position:absolute;inset:0 0 auto;height:104px;background:var(--gece);color:#fff}
+.bulmaca h2{position:absolute;left:32px;top:8px;font:400 70px/1.2 Anton;white-space:nowrap}
+.bulmaca h2 i{font-style:normal;color:var(--altin)}
+.sudoku{position:absolute;left:34px;top:126px;width:405px;height:405px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);outline:4px solid var(--siyah)}
+.sudoku span{display:grid;place-items:center;font-size:27px;font-weight:700;border:solid #b9b2ad;border-width:0 1px 1px 0}
+.sudoku span:not(:empty){background:#eef2f8}
+.sudoku span:nth-child(3n):not(:nth-child(9n)){border-right:3px solid var(--siyah)}
+.sudoku span:nth-child(n+19):nth-child(-n+27),.sudoku span:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid var(--siyah)}
+.bulmaca h3{font:400 34px/1.2 Anton;color:var(--kirmizi);white-space:nowrap}
+.bulmaca .anlat{position:absolute;left:460px;top:118px;width:130px;font-size:15px;line-height:1.38;font-weight:500}
+.bulmaca .anlat p{margin-top:8px}
+.bulmaca .kardan{position:absolute;left:470px;top:392px;width:116px;height:140px}
+.bulmaca .av{position:absolute;left:34px;top:552px;width:280px;font-size:15px;line-height:1.38;font-weight:500}
+.bulmaca .av ul{list-style:none;columns:2;margin-top:10px;font-size:18px;font-weight:800;line-height:1.4}
+.harfler{position:absolute;left:336px;top:556px;width:250px;height:250px;display:grid;grid-template-columns:repeat(10,1fr);background:#eef2f8;font-size:18px;font-weight:700}
+.harfler span{display:grid;place-items:center;line-height:1}
+.bulmaca .serit{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(118deg,var(--kirmizi) 0 46px,#fff 46px 92px)}
+</style>
+<body>
+
+<section class="kapak">
+  <svg class="kar" data-kar="70" viewBox="0 0 620 860"></svg>
+  <img class="foto" src="kapak.jpg" alt="">
+  <div class="ust"></div>
+  <div class="alt"></div>
+  <div class="bilgi"><span>News Magazin</span><span>Sayı 2, Aralık 2026</span></div>
+  <div class="logo">WEAZEL</div>
+  <h1>Yılbaşı Özel</h1>
+  <p class="yan"><b>Kar yağdı!</b>Los Santos’ta palmiyeler beyaza büründü</p>
+  <div class="bant"></div>
+  <div class="basliklar">
+    <p><b>Kartopu savaşı</b>Parkta kazanan çıkmadı</p>
+    <p><b>LSPD’den poz</b>Noel şapkalı devriye</p>
+    <p><b>Yılın son partisi</b>Pist sabaha kadar doluydu</p>
+  </div>
+</section>
+
+<section class="park">
+  <img class="foto" src="park.jpg" alt="">
+  <div class="sis"></div>
+  <h2>Kar yağdı<i>Los Santos beyaza büründü</i></h2>
+  <div class="yazi">
+    <p>Güneşi, plajı ve palmiyeleriyle bilinen şehir bu sabah bembeyaz uyandı. Yollar, çatılar, park ve gölün kıyısı karla kaplandı.</p>
+    <p>Kimse işe gitmeyi düşünmedi bile. Montunu kapan parka koştu, birkaç dakika içinde ilk kartopları havada uçuşmaya başladı.</p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>2</b></p>
+</section>
+
+<section class="park iki">
+  <img class="foto" src="park.jpg" alt="">
+  <div class="sis"></div>
+  <div class="rapor">
+    <h3>Kar raporu</h3>
+    <dl>
+      <dt>Hava</dt><dd>Los Santos için tam bir şok</dd>
+      <dt>Palmiyeler</dt><dd>Beyaz şapkalı</dd>
+      <dt>Yollar</dt><dd>Kaygan, dikkat!</dd>
+      <dt>Kartopu</dt><dd>Saymayı bıraktık</dd>
+    </dl>
+  </div>
+  <div class="kucuk"><img src="park2.jpg" alt=""><p>Kaçan kaçana!</p></div>
+  <p class="sag-yazi">Kartopu savaşı gölün kıyısından caddeye kadar taştı. Arabasını yol kenarına bırakan bir daha ona temiz dönemedi.</p>
+  <p class="no" style="right:34px"><b>3</b>&ensp;Yılbaşı Özel</p>
+</section>
+
+<section class="lspd">
+  <img class="foto" src="karakol.jpg" alt="" style="height:470px;object-position:58% 60%">
+  <div class="isik" style="top:470px"></div>
+  <h2 style="top:500px">Karakol önünde<br><i>kartopu</i> <u>operasyonu</u></h2>
+  <div class="yazi" style="top:640px">
+    <p>Kar LSPD’yi de boş bırakmadı. Karakolun önündeki meydan kısa sürede bir savaş alanına döndü.</p>
+    <p>Kelepçeler kemerde kaldı, eller kartopu yapmakla meşguldü. “Teslim ol!” sesleri bu sefer şakaydı.</p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>4</b></p>
+</section>
+
+<section class="lspd">
+  <img class="foto" src="lspd-poz.jpg" alt="" style="height:380px;object-position:50% 70%">
+  <div class="isik" style="top:380px"></div>
+  <h2 style="top:410px">Noel Baba<br><i>şapkalı</i> <u>devriye</u></h2>
+  <div class="yazi" style="top:550px">
+    <p>Tepe lambaları yanan araçların önünde, kırmızı beyaz şapkalarıyla yan yana dizildiler. Yılın en neşeli ekip fotoğrafı bu olabilir.</p>
+  </div>
+  <img class="foto" src="lspd-poz2.jpg" alt="" style="left:32px;top:662px;width:250px;height:142px;object-position:46% 50%;border:3px solid #fff">
+  <div class="tutanak" style="left:300px;top:662px;height:142px">
+    <b>Tutanak</b>Olay yeri: kar. Şüpheli: yerde poz veren vatandaş. Suç: fotoğrafa en havalı şekilde girmek.
+  </div>
+  <p class="no" style="right:34px"><b>5</b>&ensp;Yılbaşı Özel</p>
+</section>
+
+<section class="parti">
+  <img class="foto" src="dj.jpg" alt="" style="height:600px;object-position:53% 50%">
+  <div class="golge" style="top:420px;height:190px"></div>
+  <h2 style="top:520px">Kar dışarıda<i>parti içeride</i></h2>
+  <div class="yazi" style="top:680px">
+    <p>Dışarıda kar yağarken şehrin bir köşesinde müzik hiç durmadı. DJ kabininde ışıklar yandı, ilk şarkıyla birlikte pist doldu.</p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>6</b></p>
+</section>
+
+<section class="parti">
+  <img class="foto" src="pist.jpg" alt="" style="height:440px;object-position:52% 40%">
+  <div class="golge" style="top:300px;height:150px"></div>
+  <h2 style="top:400px;font-size:84px">Pist hiç<br>boşalmadı</h2>
+  <ul class="liste" style="top:598px">
+    <li><b>01</b>Takım elbiseler ilk şarkıda çıkarıldı</li>
+    <li><b>02</b>Dans pistinde yer bulmak zordu</li>
+    <li><b>03</b>Kimin daha iyi dans ettiği hâlâ tartışılıyor</li>
+    <li><b>04</b>Parti sabaha kadar sürdü</li>
+  </ul>
+  <p class="no" style="right:34px"><b>7</b>&ensp;Yılbaşı Özel</p>
+</section>
+
+<section class="stil">
+  <img class="tam" src="ayicik.jpg" alt="">
+  <div class="golge"></div>
+  <span class="etiket">Kış stili</span>
+  <h2>Sezonun trendi<i>ayıcık kulaklar</i></h2>
+  <p class="not">Kalın atkı, file çorap ve kulaklı beyaz bere. Karda üşümeden şık olmanın yolu bu.</p>
+  <p class="no" style="left:34px;color:#fff">Weazel News Magazin&ensp;<b>8</b></p>
+</section>
+
+<section class="stil">
+  <img class="ust-foto" src="dans.jpg" alt="">
+  <h3>Karda dans<i>tepede iki ayıcık</i></h3>
+  <div class="yazi">
+    <p>Biri ayıcık kulaklı, öteki dişli bir canavar başlığıyla tepeye çıktı. Kartopu savaşı bir anda dans gösterisine döndü.</p>
+    <p>Ayaklarında kocaman beyaz botlar vardı. Karda kayan çok oldu ama onlar hiç düşmedi.</p>
+  </div>
+  <img class="alt-foto" src="kartopu.jpg" alt="">
+  <p class="kutu"><b>Stil notu</b>Bu kış başlığın kulaklı, botun kocaman, atkının kalın olanı moda.</p>
+  <p class="no" style="right:34px"><b>9</b>&ensp;Yılbaşı Özel</p>
+</section>
+
+<section class="bulmaca">
+  <header><h2>Yılbaşı <i>bulmacası</i></h2></header>
+  <div class="sudoku" data-sudoku="009003104700900060040005093300004000401762805000100006260500010030001008105300400"><span></span><span></span><span>9</span><span></span><span></span><span>3</span><span>1</span><span></span><span>4</span><span>7</span><span></span><span></span><span>9</span><span></span><span></span><span></span><span>6</span><span></span><span></span><span>4</span><span></span><span></span><span></span><span>5</span><span></span><span>9</span><span>3</span><span>3</span><span></span><span></span><span></span><span></span><span>4</span><span></span><span></span><span></span><span>4</span><span></span><span>1</span><span>7</span><span>6</span><span>2</span><span>8</span><span></span><span>5</span><span></span><span></span><span></span><span>1</span><span></span><span></span><span></span><span></span><span>6</span><span>2</span><span>6</span><span></span><span>5</span><span></span><span></span><span></span><span>1</span><span></span><span></span><span>3</span><span></span><span></span><span></span><span>1</span><span></span><span></span><span>8</span><span>1</span><span></span><span>5</span><span>3</span><span></span><span></span><span>4</span><span></span><span></span></div>
+  <div class="anlat"><h3>Sudoku</h3><p>Her satırda, her sütunda ve her kalın çizgili karede 1’den 9’a kadar rakamlar birer kez olacak.</p><p>Boş kutuya dokun, rakamını yaz. Yanlışsa kutu kırmızı olur.</p></div>
+  <svg class="kardan" viewBox="0 0 116 140"><ellipse cx="58" cy="134" rx="46" ry="5" fill="#dfe6f1"/><circle cx="58" cy="100" r="34" fill="#fff" stroke="#c8d3e6" stroke-width="3"/><circle cx="58" cy="52" r="25" fill="#fff" stroke="#c8d3e6" stroke-width="3"/><path d="M33 64q25 14 50 0v9q-25 12-50 0z" fill="#d3122a"/><path d="M70 70l6 22-9 1-4-20z" fill="#d3122a"/><circle cx="49" cy="46" r="3.200" fill="#0a1430"/><circle cx="67" cy="46" r="3.200" fill="#0a1430"/><path d="M58 52l20 5-20 3z" fill="#f08a24"/><circle cx="58" cy="92" r="3.500" fill="#0a1430"/><circle cx="58" cy="106" r="3.500" fill="#0a1430"/><path d="M32 30h52l-4-6H36z" fill="#0a1430"/><rect x="40" y="2" width="36" height="23" rx="2" fill="#0a1430"/><rect x="40" y="17" width="36" height="5" fill="#d3122a"/><path d="M25 92 4 78M91 92l21-14" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="av"><h3>Kelime avı</h3><p>Bu sayıdan dokuz kelime sakladık. Bulunca üstünden çek ya da ilk ve son harfine dokun.</p><ul><li>KARTOPU</li><li>YILBAŞI</li><li>HEDİYE</li><li>NOELBABA</li><li>ATKI</li><li>BERE</li><li>PARTİ</li><li>LSPD</li><li>ÇAM</li></ul></div>
+  <div class="harfler" data-av=".av li"><span>C</span><span>S</span><span>I</span><span>F</span><span>B</span><span>G</span><span>O</span><span>P</span><span>Y</span><span>N</span><span>T</span><span>U</span><span>K</span><span>P</span><span>A</span><span>I</span><span>I</span><span>R</span><span>O</span><span>O</span><span>U</span><span>G</span><span>T</span><span>A</span><span>Z</span><span>Ş</span><span>J</span><span>E</span><span>E</span><span>G</span><span>P</span><span>M</span><span>A</span><span>R</span><span>Z</span><span>A</span><span>L</span><span>C</span><span>Y</span><span>G</span><span>O</span><span>O</span><span>Ü</span><span>T</span><span>Z</span><span>B</span><span>Ş</span><span>Ş</span><span>İ</span><span>N</span><span>T</span><span>Y</span><span>E</span><span>İ</span><span>A</span><span>L</span><span>Y</span><span>M</span><span>D</span><span>H</span><span>R</span><span>K</span><span>Ü</span><span>B</span><span>M</span><span>I</span><span>K</span><span>M</span><span>E</span><span>D</span><span>A</span><span>C</span><span>A</span><span>A</span><span>O</span><span>Y</span><span>F</span><span>B</span><span>H</span><span>P</span><span>K</span><span>P</span><span>Ç</span><span>F</span><span>İ</span><span>Ş</span><span>D</span><span>O</span><span>K</span><span>S</span><span>M</span><span>İ</span><span>H</span><span>T</span><span>E</span><span>R</span><span>E</span><span>B</span><span>A</span><span>L</span></div>
+  <p class="no" style="left:34px;bottom:36px">Weazel News Magazin, Yılbaşı Özel&ensp;<b>10</b></p>
+  <div class="serit"></div>
+</section>
+
+<script>
+// Yağan kar: her seferinde aynı yere düşsün diye sabit tohumlu rastgele
+let t = 7;
+const r = () => ((t = (t * 16807) % 2147483647) - 1) / 2147483646;
+for (const s of document.querySelectorAll('[data-kar]')) {
+  let h = '';
+  for (let i = 0; i < +s.dataset.kar; i++) h += `<circle cx="${(r() * 620).toFixed(1)}" cy="${(r() * 860).toFixed(1)}" r="${(0.8 + r() * 2.2).toFixed(2)}" fill="#fff" opacity="${(0.35 + r() * 0.5).toFixed(2)}"/>`;
+  s.innerHTML = h;
+}
+</script>

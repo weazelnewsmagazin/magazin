@@ -89,10 +89,23 @@ function siteAdresi() {
   } catch {}
   return '';
 }
-function etiketler({ baslik, aciklama, resim, adres }) {
+// JPEG/PNG resmin boyutu; önizlemede resim baştan doğru boyutla gelsin
+function boyut(yol) {
+  try {
+    const b = fs.readFileSync(yol);
+    if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    for (let i = 2; i < b.length;) {
+      const m = b[i + 1], u = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + u;
+    }
+  } catch {}
+  return [];
+}
+function etiketler({ baslik, aciklama, resim, adres, olcu = [] }) {
   return [
     ['og:type', 'website'], ['og:site_name', 'Weazel News Magazin'], ['og:title', baslik], ['og:description', aciklama],
-    ['og:url', adres], ['og:image', resim], ['og:locale', 'tr_TR'], ['twitter:card', resim ? 'summary_large_image' : 'summary'],
+    ['og:url', adres], ['og:image', resim], ['og:image:width', resim && olcu[0]], ['og:image:height', resim && olcu[1]], ['og:image:alt', resim && `${baslik} kapağı`], ['og:locale', 'tr_TR'], ['twitter:card', resim ? 'summary_large_image' : 'summary'],
   ].filter(e => e[1]).map(([k, v]) => `<meta ${k.startsWith('og') ? 'property' : 'name'}="${k}" content="${kacir(v)}">`)
     .concat(`<meta name="description" content="${kacir(aciklama)}">`, '<meta name="theme-color" content="#c9102b">').join('\n');
 }
@@ -113,6 +126,7 @@ function onizlemeYaz(liste) {
       baslik: d.baslik,
       aciklama: d.aciklama || `Weazel News Magazin${alt ? `, ${alt}` : ''}. Sayfalarını çevirerek oku.`,
       resim: site && d.kapak ? site + d.kapak : '',
+      olcu: d.kapak ? boyut(path.join(KOK, decodeURIComponent(d.kapak.split('?')[0]))) : [],
     };
   };
   const OKU = path.join(KOK, 'oku');
@@ -140,7 +154,7 @@ ${etiketler({ ...b, adres: site && `${site}oku/${encodeURIComponent(d.id)}.html`
   for (const d of kalan) if (d.endsWith('.html')) fs.rmSync(path.join(OKU, d));
   // Vitrin ve okuyucu, linkinde sayı adı olsa da en yeni sayıyı gösterir; o adres de çalışsın diye
   const yeni = liste[0] && bilgiler(liste[0]);
-  etiketKoy('index.html', etiketler({ baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin\'in bütün sayıları. Kapağa tıkla, sayfalarını çevirerek oku.', resim: yeni?.resim, adres: site }));
+  etiketKoy('index.html', etiketler({ baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin\'in bütün sayıları. Kapağa tıkla, sayfalarını çevirerek oku.', resim: yeni?.resim, olcu: yeni?.olcu, adres: site }));
   etiketKoy('dergi.html', etiketler({ ...(yeni || { baslik: 'Weazel News Magazin', aciklama: 'Weazel News Magazin' }), adres: '' }));
 }
 
