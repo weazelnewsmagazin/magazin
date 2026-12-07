@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>FrogEats Rehberi</title>
+<!-- Her <section> bir dergi sayfasıdır (620x860). "node uret.mjs frogeats" ile siteye yazılır.
+     Puanlar ve yorum sayıları FrogEats'ten, 7 Aralık 2026. Yıldız dağılımları ekran görüntülerindeki çubuklardan göz kararı. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Baloo+2:wght@500..800&family=Caveat+Brush&family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=block">
+<style>
+:root{--yesil:#0c6b33;--acik:#23a455;--sari:#f7b90f;--koyu:#14261a;--krem:#fff6dc;--kirmizi:#d8121f;--siyah:#0c0a0d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:620px;font:17px/1.5 Archivo;color:var(--siyah)}
+section{position:relative;width:620px;height:860px;overflow:hidden;background:#fff}
+svg,img{display:block}
+.no{position:absolute;bottom:20px;font-size:13px;font-weight:600}
+.no b{font-size:18px;font-weight:900}
+.yildiz{display:inline-block;position:relative;font-size:26px;line-height:1;letter-spacing:2px;color:rgb(0 0 0/.18)}
+.yildiz i{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal;color:#ffa51f}
+
+/* ---- 1: kapak. FrogEats yeşili, kurbağa ---- */
+.kapak{background:var(--yesil);color:var(--krem)}
+.kapak .desen{position:absolute;inset:0;background:radial-gradient(circle at 22px 22px,rgb(255 255 255/.06) 7px,transparent 8px) 0 0/44px 44px}
+.kapak .bilgi{position:absolute;top:14px;left:30px;right:30px;display:flex;justify-content:space-between;font-size:15px;font-weight:700}
+.kapak .logo{position:absolute;top:34px;left:-4px;width:620px;text-align:center;font:italic 900 131px/1 Archivo;letter-spacing:-.035em;color:#fff}
+.kapak h1{position:absolute;left:30px;top:186px;font:800 34px/1 "Baloo 2";color:var(--sari)}
+.kapak h1 b{display:block;font:400 76px/1 Anton;white-space:nowrap;text-transform:uppercase;color:#fff;margin-top:6px;letter-spacing:.005em}
+.kapak .kurbaga{position:absolute;left:150px;top:410px;width:440px;height:329px}
+.kapak .rozet{position:absolute;left:30px;top:404px;width:168px;height:168px;border-radius:50%;background:var(--sari);color:var(--koyu);display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 6px 0 rgb(0 0 0/.2)}
+.kapak .rozet b{font:400 70px/1 Anton}
+.kapak .rozet span{font-size:15px;font-weight:800;line-height:1.15}
+.kapak .basliklar{position:absolute;left:30px;right:30px;top:756px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;font-size:14px;font-weight:600;line-height:1.25}
+.kapak .basliklar b{display:block;font:400 24px/1.05 Anton;text-transform:uppercase;color:var(--sari);margin-bottom:4px}
+.kapak .serit{position:absolute;left:0;right:0;top:738px;height:6px;background:var(--sari)}
+.kapak .yan{position:absolute;left:32px;top:600px;width:150px;font-size:15px;font-weight:700;line-height:1.25}
+.kapak .yan b{display:block;font:400 28px/1.05 Anton;text-transform:uppercase;color:#fff}
+
+/* ---- 2-3: karne. Krem kâğıt, yeşil mürekkep ---- */
+.karne{background:var(--krem);color:var(--koyu)}
+.karne h2{position:absolute;left:32px;top:34px;font:400 96px/1 Anton;text-transform:uppercase;color:var(--yesil);white-space:nowrap}
+.karne h2 i{display:block;font:800 29px/1.1 "Baloo 2";font-style:normal;color:var(--koyu);text-transform:none}
+.karne .giris{position:absolute;left:34px;right:34px;top:210px;font-size:18px;line-height:1.45;font-weight:500}
+.kursu{position:absolute;left:30px;right:30px;bottom:66px;height:420px}
+.kursu .b{position:absolute;bottom:0;width:180px;background:var(--yesil);color:#fff;text-align:center;border-radius:6px 6px 0 0}
+.kursu .b em{display:block;font:400 74px/1 Anton;font-style:normal;color:var(--sari);margin-top:12px}
+.kursu .ad{position:absolute;bottom:100%;left:-20px;right:-20px;text-align:center;padding-bottom:10px}
+.kursu .ad b{display:block;font:400 30px/1.05 Anton;text-transform:uppercase;color:var(--koyu)}
+.kursu .ad span{font-size:15px;font-weight:700;color:var(--koyu)}
+.kursu .ad .yildiz{font-size:20px;margin-top:4px}
+.tablo{position:absolute;left:30px;right:30px;top:40px;list-style:none}
+.tablo li{display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:0 12px;padding:7px 0 9px;border-bottom:2px solid rgb(20 38 26/.15)}
+.tablo .s{font:400 34px/1 Anton;color:var(--yesil)}
+.tablo .ad{font:400 26px/1.1 Anton;text-transform:uppercase}
+.tablo .ad small{display:block;font:600 13px/1.3 Archivo;text-transform:none;color:rgb(20 38 26/.7);margin-top:2px}
+.tablo .p{font:400 34px/1 Anton;text-align:right}
+.tablo .cubuk{grid-column:2/4;height:9px;border-radius:5px;background:rgb(20 38 26/.1);margin-top:8px;overflow:hidden}
+.tablo .cubuk i{display:block;height:100%;background:var(--acik);border-radius:5px}
+.oduller{position:absolute;left:30px;right:30px;bottom:62px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.oduller div{background:var(--yesil);color:var(--krem);padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.3;font-weight:600}
+.oduller b{display:block;font:400 15px/1.2 Archivo;font-weight:800;color:var(--sari);text-transform:uppercase;letter-spacing:.04em}
+.oduller strong{display:block;font:400 28px/1.1 Anton;text-transform:uppercase;color:#fff;margin:4px 0 2px}
+
+/* ---- 4-9: mekân sayfaları. Her biri kendi renginde ---- */
+.mekan{background:var(--zemin);color:var(--yazi)}
+.mekan .resim{position:absolute;left:0;top:0;width:620px;height:372px}
+.mekan .sira{position:absolute;left:24px;top:22px;width:86px;height:86px;border-radius:50%;background:var(--vurgu);color:var(--zemin);display:grid;place-content:center;text-align:center;box-shadow:0 5px 0 rgb(0 0 0/.25)}
+.mekan .sira small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.mekan .sira b{font:400 44px/.9 Anton}
+.mekan .odul{position:absolute;right:22px;top:26px;background:var(--zemin);color:var(--vurgu);font:400 19px/1 Anton;text-transform:uppercase;letter-spacing:.05em;padding:10px 14px 9px;transform:rotate(3deg);box-shadow:0 4px 0 rgb(0 0 0/.2)}
+.mekan h2{position:absolute;left:30px;top:388px;font:400 76px/1 Anton;text-transform:uppercase;white-space:nowrap;color:var(--baslik,var(--yazi))}
+.mekan .etiketler{position:absolute;left:32px;top:476px;display:flex;gap:8px;font-size:14px;font-weight:700}
+.mekan .etiketler span{border:2px solid currentColor;border-radius:20px;padding:3px 12px;opacity:.85}
+.mekan .not{position:absolute;left:32px;top:520px;width:190px}
+.mekan .not .p{font:400 80px/1 Anton;color:var(--vurgu)}
+.mekan .not .yildiz{font-size:22px;color:rgb(127 127 127/.35)}
+.mekan .not p{font-size:14px;font-weight:700;margin-top:6px;line-height:1.3}
+.mekan .dagilim{position:absolute;left:238px;right:32px;top:530px;font-size:13px;font-weight:800}
+.mekan .dagilim div{display:grid;grid-template-columns:14px 1fr;align-items:center;gap:8px;height:22px}
+.mekan .dagilim i{display:block;height:9px;border-radius:5px;background:rgb(127 127 127/.22);overflow:hidden}
+.mekan .dagilim i u{display:block;height:100%;background:#ffa51f;border-radius:5px}
+.mekan .yazi{position:absolute;left:32px;right:32px;top:680px;font-size:16px;line-height:1.43;font-weight:500}
+.mekan.sari .yildiz i{color:#0c6b33}
+.mekan .yazi q{font-weight:800;quotes:"“" "”"}
+.mekan .yazi p+p{margin-top:6px}
+</style>
+<body>
+
+<section class="kapak">
+  <div class="desen"></div>
+  <div class="bilgi"><span>News Magazin</span><span>Sayı 3, Aralık 2026</span></div>
+  <div class="logo">WEAZEL</div>
+  <h1>Şehrin lezzet karnesi<b>FrogEats Rehberi</b></h1>
+  <div class="rozet"><b>4.2</b><span>Zirvede<br>yine Taco</span></div>
+  <p class="yan"><b>6 mekân<br>533 yorum</b>Hepsini tek tek okuduk</p>
+  <svg class="kurbaga" viewBox="0 0 262 196"><ellipse cx="131" cy="187" rx="112" ry="8" fill="#c98a00"/>
+<path d="M30 186C8 170 14 128 46 122L70 186ZM232 186C254 170 248 128 216 122L192 186Z" fill="#157a3c"/>
+<path d="M48 186C30 120 60 84 131 84S232 120 214 186Z" fill="#23a455"/><path d="M84 186C76 150 96 132 131 132S186 150 178 186Z" fill="#d9efae"/>
+<circle cx="82" cy="40" r="31" fill="#23a455"/><circle cx="180" cy="40" r="31" fill="#23a455"/><path d="M36 84C36 50 76 38 131 38S226 50 226 84S184 128 131 128S36 118 36 84Z" fill="#23a455"/>
+<circle cx="82" cy="39" r="21" fill="#fff"/><circle cx="180" cy="39" r="21" fill="#fff"/><circle cx="88" cy="44" r="11" fill="#14261a"/><circle cx="174" cy="44" r="11" fill="#14261a"/><circle cx="92" cy="40" r="3.500" fill="#fff"/><circle cx="178" cy="40" r="3.500" fill="#fff"/>
+<path d="M62 82Q131 124 200 82Q190 118 131 118Q72 118 62 82Z" fill="#14261a"/><path d="M104 108Q131 92 158 108Q146 118 131 118Q116 118 104 108Z" fill="#ff5a6a"/><circle cx="54" cy="86" r="8" fill="#ff9a7a" opacity=".7"/><circle cx="208" cy="86" r="8" fill="#ff9a7a" opacity=".7"/>
+<g transform="translate(84 112) scale(.92)"><g transform="translate(0 0)"><path d="M8 50C4 38 14 34 16 26C22 28 24 16 32 18C38 8 46 14 52 9C58 14 68 8 72 18C80 16 82 28 88 27C88 36 100 40 94 50Z" fill="#2fb457"/><circle cx="28" cy="25" r="7" fill="#d8201f"/><circle cx="54" cy="17" r="7.500" fill="#d8201f"/><circle cx="79" cy="27" r="6.500" fill="#d8201f"/><path d="M36 20l12 -6l4 10zM62 18l12 2l-6 9z" fill="#fff6dc"/><path d="M2 76C2 42 24 25 51 25S100 42 100 76Q100 80 96 80H6Q2 80 2 76Z" fill="#e8822a"/><path d="M2 76C2 42 24 25 51 25C76 25 92 38 98 60C80 40 24 36 14 80H6Q2 80 2 76Z" fill="#ffa544"/><g fill="#b9561a"><circle cx="38" cy="56" r="3"/><circle cx="62" cy="50" r="2.500"/><circle cx="74" cy="66" r="3"/><circle cx="48" cy="70" r="2.200"/><circle cx="26" cy="70" r="2.200"/></g></g></g><g fill="#157a3c"><path d="M52 150C62 138 84 146 96 158Q104 160 102 166Q108 172 100 175Q98 182 90 178C74 182 50 170 52 150ZM210 150C200 138 178 146 170 158Q162 160 164 166Q158 172 166 175Q168 182 176 178C190 182 212 170 210 150Z"/></g></svg>
+  <div class="serit"></div>
+  <div class="basliklar">
+    <p><b lang="en">Night Pub</b>Şehrin en kalabalığı ama puanı 3.0</p>
+    <p><b lang="en">Mamas Pie</b>Turta, kahve ve darbuka</p>
+    <p><b lang="en">Tequi-la-la</b>Kapıda Texas havası</p>
+  </div>
+</section>
+
+<section class="karne">
+  <h2>Karne günü<i>FrogEats puanlarıyla şehrin mekânları</i></h2>
+  <p class="giris">Nerede yenir, nerede içilir? FrogEats’teki puanlara ve yorumlara tek tek baktık. Zirvede bir köşe büfesi var, en kalabalık mekân ise listenin en altında.</p>
+  <div class="kursu">
+    <div class="b" style="left:200px;height:200px"><div class="ad"><b lang="en">Taco</b><span class="yildiz" data-puan="4.2"></span></div><em>1</em></div>
+    <div class="b" style="left:0;height:140px"><div class="ad"><b lang="en">Yellow Jack</b><span class="yildiz" data-puan="3.8"></span></div><em>2</em></div>
+    <div class="b" style="left:380px;height:96px"><div class="ad"><b lang="en">Tequi-la-la<br>Mamas Pie</b><span>ortak üçüncü, 3.7</span></div><em style="font-size:60px;margin-top:10px">3</em></div>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>2</b></p>
+</section>
+
+<section class="karne">
+  <ol class="tablo">
+    <li><span class="s">1</span><span class="ad" lang="en">Taco<small>Taco büfesi, 160 yorum</small></span><span class="p">4.2</span><span class="cubuk"><i style="width:84%"></i></span></li>
+    <li><span class="s">2</span><span class="ad" lang="en">Yellow Jack<small>Biker bar, 85 yorum</small></span><span class="p">3.8</span><span class="cubuk"><i style="width:76%"></i></span></li>
+    <li><span class="s">3</span><span class="ad" lang="en">Tequi-la-la<small>Rock bar, canlı müzik, 21 yorum</small></span><span class="p">3.7</span><span class="cubuk"><i style="width:74%"></i></span></li>
+    <li><span class="s">3</span><span class="ad" lang="en">Mamas Pie<small>Kafe ve turta, 72 yorum</small></span><span class="p">3.7</span><span class="cubuk"><i style="width:74%"></i></span></li>
+    <li><span class="s">5</span><span class="ad" lang="en">Pond Cafe<small>Kafe ve kahve, 100 yorum</small></span><span class="p">3.4</span><span class="cubuk"><i style="width:68%"></i></span></li>
+    <li><span class="s">6</span><span class="ad" lang="en">Night Pub<small>Pub ve biker bar, 95 yorum</small></span><span class="p">3.0</span><span class="cubuk"><i style="width:60%"></i></span></li>
+  </ol>
+  <div class="oduller">
+    <div><b>En kalabalık</b><strong lang="en">Night Pub</strong>FrogEats’e göre “çok yoğun”</div>
+    <div><b>En çok konuşulan</b><strong lang="en">Taco</strong>160 yorumla açık ara önde</div>
+    <div><b>En bölünmüş</b><strong lang="en">Pond Cafe</strong>Ya beş yıldız ya bir yıldız</div>
+    <div><b>Az ama öz</b><strong lang="en">Tequi-la-la</strong>Yalnızca 21 yorum, çoğu tam puan</div>
+  </div>
+  <p class="no" style="right:34px"><b>3</b>&ensp;FrogEats Rehberi</p>
+</section>
+
+<section class="mekan sari" style="--zemin:#f7b90f;--yazi:#14261a;--vurgu:#0c6b33">
+  <img class="resim" src="taco.jpg" alt="" style="object-fit:cover;object-position:50% 46%">
+  <div class="sira"><small>Sıra</small><b>1</b></div>
+  <div class="odul" style="background:#0c6b33;color:#f7b90f">Şehrin birincisi</div>
+  <h2 lang="en">Taco</h2>
+  <div class="etiketler"><span>Taco</span><span>Büfe</span></div>
+  <div class="not"><div class="p">4.2</div><span class="yildiz" data-puan="4.2"></span><p>160 yorum</p></div>
+  <div class="dagilim" style="top:530px;font-size:15px;line-height:1.35;font-weight:600">Geçen sayıda yazmıştık: şehrin en yüksek puanlı yeri lüks bir restoran değil, sarı duvarlı, yeşil tenteli bir köşe büfesi.</div>
+  <div class="yazi">
+    <p>Aradan geçen sürede tahtını kimseye kaptırmadı. Hem en yüksek puan hem en çok yorum yine onda. 160 kişi yazmış, puan hâlâ 4’ün üstünde.</p>
+    <p>Listede 4’ü geçen başka mekân yok. Taco’nun en yakın rakibi bile çeyrek puan geride.</p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>4</b></p>
+</section>
+
+<section class="mekan" style="--zemin:#2a1236;--yazi:#fff;--vurgu:#ffb21f">
+  <svg class="resim" viewBox="0 0 620 372"><defs><linearGradient id="yj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1450"/><stop offset=".55" stop-color="#e2502a"/><stop offset="1" stop-color="#ffb21f"/></linearGradient></defs>
+    <rect width="620" height="372" fill="url(#yj)"/><circle cx="310" cy="236" r="92" fill="#ffd45a"/>
+    <path d="M0 250 90 196 170 232 250 184 330 236 420 190 520 230 620 200V300H0Z" fill="#7a2244"/><path d="M0 280 120 238 230 270 340 236 460 266 620 236V372H0Z" fill="#3d1030"/>
+    <path d="M250 372 304 262h12l54 110Z" fill="#20081c"/><path d="M308 280h4v14h-4zM307 306h6v18h-6zM305 338h10v24h-10z" fill="#ffd45a"/>
+    <g transform="translate(60 214)"><rect x="0" y="28" width="150" height="66" fill="#20081c"/><path d="M-8 28h166l-10-16H2Z" fill="#14040f"/><rect x="62" y="54" width="26" height="40" fill="#ffb21f"/><rect x="16" y="50" width="30" height="22" fill="#ffb21f" opacity=".85"/><rect x="104" y="50" width="30" height="22" fill="#ffb21f" opacity=".85"/>
+      <rect x="10" y="-30" width="130" height="38" rx="4" fill="#14040f"/><text x="75" y="-3" text-anchor="middle" font-family="Anton" font-size="25" fill="#ffd45a" letter-spacing="1">YELLOW JACK</text><path d="M40 8v20M110 8v20" stroke="#14040f" stroke-width="4"/></g>
+    <g transform="translate(450 300)" fill="none" stroke="#14040f" stroke-width="7" stroke-linecap="round"><circle cx="0" cy="40" r="26"/><circle cx="100" cy="40" r="26"/><path d="M0 40 34 4h40l26 36M34 4 22-14h-16M74 4l12-22"/></g>
+  </svg>
+  <div class="sira"><small>Sıra</small><b>2</b></div>
+  <div class="odul">Motorcuların durağı</div>
+  <h2 lang="en" style="color:#ffb21f">Yellow Jack</h2>
+  <div class="etiketler"><span>Biker Bar</span><span>Bar</span><span>Hafif yoğun</span></div>
+  <div class="not"><div class="p">3.8</div><span class="yildiz" data-puan="3.8"></span><p>85 yorum</p></div>
+  <div class="dagilim" data-dagilim="67 2 0 1 27"></div>
+  <div class="yazi">
+    <p>Şehrin dışında, yol kenarındaki sarı tabelalı bar motorcuların vazgeçilmezi. Gelenlerin çoğu tam beş yıldız vermiş.</p>
+    <p>Yine de her gece sakin geçmiyor. Son yorumlarda masasının kirletildiğini yazan da var, ortamın temiz olmadığından yakınan da.</p>
+  </div>
+  <p class="no" style="right:34px"><b>5</b>&ensp;FrogEats Rehberi</p>
+</section>
+
+<section class="mekan" style="--zemin:#14070a;--yazi:#fff;--vurgu:#ff3b3b">
+  <svg class="resim" viewBox="0 0 620 372"><rect width="620" height="372" fill="#1d0b10"/>
+    <path d="M150 0 40 372h180ZM470 0 400 372h180Z" fill="#ffe7a8" opacity=".12"/><path d="M310 0 220 372h180Z" fill="#ffe7a8" opacity=".18"/>
+    <path d="M0 0h120q-30 120 0 372H0Z" fill="#a3122a"/><path d="M500 0h120v372H500q30-252 0-372Z" fill="#a3122a"/><path d="M20 0q-8 190 10 372M60 0q-10 190 8 372M520 0q10 190-8 372M570 0q8 190-10 372" stroke="#6e0a1b" stroke-width="5" fill="none"/>
+    <rect x="0" y="322" width="620" height="50" fill="#3a1a12"/><rect x="0" y="322" width="620" height="6" fill="#5a2a1a"/>
+    <g transform="translate(232 70) rotate(-18 80 140)"><rect x="70" y="-40" width="22" height="150" rx="4" fill="#3a1a12"/><path d="M64 -60h34v28H64z" fill="#2a120c"/><path d="M76 -40v150M86 -40v150" stroke="#e8d7b0" stroke-width="1.5"/>
+      <path d="M81 96c-46 0-66 28-58 56 6 20-10 30-8 56 3 40 40 58 66 58s63-18 66-58c2-26-14-36-8-56 8-28-12-56-58-56Z" fill="#e01c2c"/><circle cx="81" cy="178" r="17" fill="#1d0b10"/><rect x="58" y="226" width="46" height="10" rx="3" fill="#1d0b10"/><path d="M76 150v100M86 150v100" stroke="#e8d7b0" stroke-width="1.5"/></g>
+    <g stroke="#bbb" stroke-width="6" stroke-linecap="round" fill="none"><path d="M430 322V150M400 322h60M430 150l-28-34"/></g><ellipse cx="398" cy="110" rx="14" ry="18" fill="#444" transform="rotate(-35 398 110)"/>
+  </svg>
+  <div class="sira" style="color:#fff"><small>Sıra</small><b>3</b></div>
+  <div class="odul">Canlı müziğin adresi</div>
+  <h2 lang="en" style="color:#ff3b3b">Tequi-la-la</h2>
+  <div class="etiketler"><span>Rock Bar</span><span>Canlı müzik</span><span>Boş</span></div>
+  <div class="not"><div class="p">3.7</div><span class="yildiz" data-puan="3.7"></span><p>21 yorum</p></div>
+  <div class="dagilim" data-dagilim="60 5 5 0 25"></div>
+  <div class="yazi">
+    <p>Sahnesi ve kırmızı perdeleriyle rock sevenlerin adresi. Yorum az ama gelenlerin çoğu tam puan vermiş. Bir ziyaretçi <q>alkolik mekânı, çok güzeldi</q> diye övmüş.</p>
+    <p>Bir başkası biraz tedirgin: <q>Texas olmuş burası, kapıda silahlar patlıyor.</q></p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>6</b></p>
+</section>
+
+<section class="mekan" style="--zemin:#ffe3ea;--yazi:#4a0d22;--vurgu:#d81b4f">
+  <svg class="resim" viewBox="0 0 620 372"><defs><pattern id="nokta" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="6" fill="#ffc2d1"/></pattern></defs>
+    <rect width="620" height="372" fill="#ffd5e0"/><rect width="620" height="372" fill="url(#nokta)"/>
+    <ellipse cx="310" cy="318" rx="230" ry="34" fill="#fff" stroke="#f3a5ba" stroke-width="5"/>
+    <path d="M140 300 300 120 520 280Z" fill="#c21837"/><path d="M140 300 520 280 520 316 140 336Z" fill="#e8a35c"/><path d="M140 300 300 120 520 280" fill="none" stroke="#e8a35c" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M220 240 260 196M300 260 352 196M380 270 420 226M230 200l90 70M300 160l110 100" stroke="#f2b46e" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="226" cy="262" r="12" fill="#ff3456"/><circle cx="340" cy="238" r="12" fill="#ff3456"/><circle cx="430" cy="272" r="11" fill="#ff3456"/><circle cx="296" cy="178" r="10" fill="#ff3456"/>
+    <path d="M276 116q-20-30 10-44 4-26 32-20 26-8 34 18 30 10 14 42Z" fill="#fff"/><circle cx="312" cy="62" r="16" fill="#e0123c"/><path d="M314 48q8-20 26-24" stroke="#2f7a3a" stroke-width="4" fill="none"/>
+    <g fill="#fff" opacity=".9"><path d="M520 70q20-30 40 0-20 30-40 0Z"/><path d="M70 120q16-24 32 0-16 24-32 0Z"/></g>
+  </svg>
+  <div class="sira" style="color:#fff"><small>Sıra</small><b>3</b></div>
+  <div class="odul">Darbukalı tatlıcı</div>
+  <h2 lang="en" style="color:#d81b4f">Mamas Pie</h2>
+  <div class="etiketler"><span>Kafe</span><span>Turta</span><span>Boş</span></div>
+  <div class="not"><div class="p">3.7</div><span class="yildiz" data-puan="3.7"></span><p>72 yorum</p></div>
+  <div class="dagilim" data-dagilim="63 2 3 0 28"></div>
+  <div class="yazi">
+    <p>Sıcak kahve ve taze turta vaat eden pembe dükkânın hayranı çok. Biri <q>best in the city</q> demiş, biri kahvesine <q>en iyi</q> diyor. En şaşırtıcı övgü ise müziğe: <q>Darbuka hizmetleri çok güzel.</q></p>
+  </div>
+  <p class="no" style="right:34px"><b>7</b>&ensp;FrogEats Rehberi</p>
+</section>
+
+<section class="mekan" style="--zemin:#e9f1e2;--yazi:#16301c;--vurgu:#2e7d46">
+  <svg class="resim" viewBox="0 0 620 372"><rect width="620" height="372" fill="#cfe3c3"/>
+    <g fill="#2e7d46"><path d="M0 0c80 20 120 90 90 170C40 150 0 90 0 0Z"/><path d="M620 0c-90 30-120 110-80 190 50-30 80-100 80-190Z"/><path d="M0 372c30-110 110-140 190-120-30 70-100 110-190 120Z"/><path d="M620 372c-40-100-120-130-200-100 40 60 110 96 200 100Z"/></g>
+    <g fill="#4fa564"><path d="M60 0c50 40 60 100 30 150C50 110 40 60 60 0Z"/><path d="M560 20c-30 50-30 110 10 150 30-50 20-110-10-150Z"/><path d="M110 372c20-60 70-90 130-90-20 50-70 80-130 90Z"/></g>
+    <ellipse cx="310" cy="318" rx="150" ry="22" fill="#fff" stroke="#b8cdb0" stroke-width="5"/>
+    <path d="M222 168h176l-14 120q-4 26-30 26h-88q-26 0-30-26Z" fill="#fff" stroke="#b8cdb0" stroke-width="5"/><path d="M398 194q50 0 44 40-6 36-54 38" fill="none" stroke="#fff" stroke-width="18"/>
+    <ellipse cx="310" cy="172" rx="86" ry="14" fill="#6b3d22"/><path d="M290 160q20-10 40 0" stroke="#d9a06b" stroke-width="5" fill="none"/>
+    <g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".85"><path d="M280 140q-16-24 0-48t0-48"/><path d="M314 140q-16-24 0-48t0-48"/><path d="M348 140q-16-24 0-48t0-48"/></g>
+  </svg>
+  <div class="sira" style="color:#fff"><small>Sıra</small><b>5</b></div>
+  <div class="odul">En çok tartışılan</div>
+  <h2 lang="en" style="color:#2e7d46">Pond Cafe</h2>
+  <div class="etiketler"><span>Kafe</span><span>Kahve</span><span>Boş</span></div>
+  <div class="not"><div class="p">3.4</div><span class="yildiz" data-puan="3.4"></span><p>100 yorum</p></div>
+  <div class="dagilim" data-dagilim="58 2 1 1 37"></div>
+  <div class="yazi">
+    <p>Yeşillikler arasında bir kahve molası. Tam 100 yorumla şehrin en çok konuşulan ikinci mekânı ama yorumlar ikiye bölünmüş. <q>On numara mekân</q> diyen de var, <q>0 yıldız olsa onu verirdim</q> diyen de.</p>
+    <p>Şikâyetlerin başında gürültü ve hizmet geliyor.</p>
+  </div>
+  <p class="no" style="left:34px">Weazel News Magazin&ensp;<b>8</b></p>
+</section>
+
+<section class="mekan" style="--zemin:#1a0f08;--yazi:#fff;--vurgu:#f0a030">
+  <svg class="resim" viewBox="0 0 620 372"><rect width="620" height="372" fill="#2a170c"/>
+    <path d="M0 40q155 50 310 0t310 0" stroke="#5a3a20" stroke-width="3" fill="none"/><g fill="#ffcf6a">KAMPLAR</g>
+    <rect x="0" y="300" width="620" height="72" fill="#4a2a14"/><rect x="0" y="300" width="620" height="8" fill="#6b3f1e"/>
+    <g transform="translate(200 150)"><path d="M0 0h110l-12 146H12Z" fill="#fff" opacity=".22"/><path d="M5 60h100l-7 86H12Z" fill="#d9822b" opacity=".9"/><rect x="24" y="44" width="34" height="34" rx="5" fill="#fff" opacity=".55" transform="rotate(12 41 61)"/><rect x="58" y="52" width="30" height="30" rx="5" fill="#fff" opacity=".5" transform="rotate(-10 73 67)"/><path d="M0 0h110l-12 146H12Z" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/></g>
+    <g transform="translate(360 210)"><path d="M0 90h70V20q0-20-35-20T0 20Z" fill="#f0a030" opacity=".85"/><path d="M0 20q35 14 70 0" stroke="#fff" stroke-width="10" fill="none"/><path d="M70 36q26 0 24 22t-24 22" stroke="#f0a030" stroke-width="8" fill="none" opacity=".85"/></g>
+  </svg>
+  <div class="sira" style="color:#1a0f08"><small>Sıra</small><b>6</b></div>
+  <div class="odul">En kalabalık</div>
+  <h2 lang="en" style="color:#f0a030">Night Pub</h2>
+  <div class="etiketler"><span>Pub</span><span>Biker Bar</span><span>Çok yoğun</span></div>
+  <div class="not"><div class="p">3.0</div><span class="yildiz" data-puan="3.0"></span><p>95 yorum</p></div>
+  <div class="dagilim" data-dagilim="48 3 1 0 48"></div>
+  <div class="yazi">
+    <p>Mirror Park’taki bu pub şehrin en kalabalık mekânı. Kendi deyişleriyle eyaletin en sert içkisi Jek Danyel yalnızca burada. Puanlar tam ortadan ikiye ayrılmış.</p>
+    <p>Sevenler <q>çok sıcakkanlılar</q> diyor, biri <q>bayıldım</q> diye yazmış. Sevmeyenlerin yorumu iki kelime: <q>çok kötü.</q></p>
+  </div>
+  <p class="no" style="right:34px"><b>9</b>&ensp;FrogEats Rehberi</p>
+</section>
+
+<section class="bulmaca">
+  <header><h2>Bulmaca <i>molası</i></h2></header>
+  <div class="sudoku" data-sudoku="600004000389702500100850007710009000820000095000500032900045008004308659000900004"><span>6</span><span></span><span></span><span></span><span></span><span>4</span><span></span><span></span><span></span><span>3</span><span>8</span><span>9</span><span>7</span><span></span><span>2</span><span>5</span><span></span><span></span><span>1</span><span></span><span></span><span>8</span><span>5</span><span></span><span></span><span></span><span>7</span><span>7</span><span>1</span><span></span><span></span><span></span><span>9</span><span></span><span></span><span></span><span>8</span><span>2</span><span></span><span></span><span></span><span></span><span></span><span>9</span><span>5</span><span></span><span></span><span></span><span>5</span><span></span><span></span><span></span><span>3</span><span>2</span><span>9</span><span></span><span></span><span></span><span>4</span><span>5</span><span></span><span></span><span>8</span><span></span><span></span><span>4</span><span>3</span><span></span><span>8</span><span>6</span><span>5</span><span>9</span><span></span><span></span><span></span><span>9</span><span></span><span></span><span></span><span></span><span>4</span></div>
+  <div class="anlat"><h3>Sudoku</h3><p>Her satırda, her sütunda ve her kalın çizgili karede 1’den 9’a kadar rakamlar birer kez olacak.</p><p>Boş kutuya dokun, rakamını yaz. Yanlışsa kutu kırmızı olur.</p></div>
+  <svg class="kurbaga" viewBox="0 0 262 196"><ellipse cx="131" cy="187" rx="112" ry="8" fill="#c98a00"/>
+<path d="M30 186C8 170 14 128 46 122L70 186ZM232 186C254 170 248 128 216 122L192 186Z" fill="#157a3c"/>
+<path d="M48 186C30 120 60 84 131 84S232 120 214 186Z" fill="#23a455"/><path d="M84 186C76 150 96 132 131 132S186 150 178 186Z" fill="#d9efae"/>
+<circle cx="82" cy="40" r="31" fill="#23a455"/><circle cx="180" cy="40" r="31" fill="#23a455"/><path d="M36 84C36 50 76 38 131 38S226 50 226 84S184 128 131 128S36 118 36 84Z" fill="#23a455"/>
+<circle cx="82" cy="39" r="21" fill="#fff"/><circle cx="180" cy="39" r="21" fill="#fff"/><circle cx="88" cy="44" r="11" fill="#14261a"/><circle cx="174" cy="44" r="11" fill="#14261a"/><circle cx="92" cy="40" r="3.500" fill="#fff"/><circle cx="178" cy="40" r="3.500" fill="#fff"/>
+<path d="M62 82Q131 124 200 82Q190 118 131 118Q72 118 62 82Z" fill="#14261a"/><path d="M104 108Q131 92 158 108Q146 118 131 118Q116 118 104 108Z" fill="#ff5a6a"/><circle cx="54" cy="86" r="8" fill="#ff9a7a" opacity=".7"/><circle cx="208" cy="86" r="8" fill="#ff9a7a" opacity=".7"/>
+<g transform="translate(84 112) scale(.92)"><g transform="translate(0 0)"><path d="M8 50C4 38 14 34 16 26C22 28 24 16 32 18C38 8 46 14 52 9C58 14 68 8 72 18C80 16 82 28 88 27C88 36 100 40 94 50Z" fill="#2fb457"/><circle cx="28" cy="25" r="7" fill="#d8201f"/><circle cx="54" cy="17" r="7.500" fill="#d8201f"/><circle cx="79" cy="27" r="6.500" fill="#d8201f"/><path d="M36 20l12 -6l4 10zM62 18l12 2l-6 9z" fill="#fff6dc"/><path d="M2 76C2 42 24 25 51 25S100 42 100 76Q100 80 96 80H6Q2 80 2 76Z" fill="#e8822a"/><path d="M2 76C2 42 24 25 51 25C76 25 92 38 98 60C80 40 24 36 14 80H6Q2 80 2 76Z" fill="#ffa544"/><g fill="#b9561a"><circle cx="38" cy="56" r="3"/><circle cx="62" cy="50" r="2.500"/><circle cx="74" cy="66" r="3"/><circle cx="48" cy="70" r="2.200"/><circle cx="26" cy="70" r="2.200"/></g></g></g><g fill="#157a3c"><path d="M52 150C62 138 84 146 96 158Q104 160 102 166Q108 172 100 175Q98 182 90 178C74 182 50 170 52 150ZM210 150C200 138 178 146 170 158Q162 160 164 166Q158 172 166 175Q168 182 176 178C190 182 212 170 210 150Z"/></g></svg>
+  <div class="av"><h3>Kelime avı</h3><p>Bu sayıdan dokuz kelime sakladık. Bulunca üstünden çek ya da ilk ve son harfine dokun.</p><ul><li>FROGEATS</li><li>YILDIZ</li><li>YORUM</li><li>TACO</li><li>PUAN</li><li>KAHVE</li><li>TURTA</li><li>GİTAR</li><li>MENÜ</li></ul></div>
+  <div class="harfler" data-av=".av li"><span>M</span><span>U</span><span>O</span><span>Ö</span><span>H</span><span>B</span><span>B</span><span>I</span><span>T</span><span>P</span><span>F</span><span>G</span><span>İ</span><span>T</span><span>A</span><span>R</span><span>I</span><span>J</span><span>R</span><span>T</span><span>S</span><span>Z</span><span>I</span><span>D</span><span>L</span><span>I</span><span>Y</span><span>O</span><span>V</span><span>Z</span><span>T</span><span>T</span><span>M</span><span>K</span><span>K</span><span>I</span><span>I</span><span>K</span><span>P</span><span>A</span><span>Ç</span><span>A</span><span>A</span><span>İ</span><span>I</span><span>A</span><span>Y</span><span>F</span><span>U</span><span>T</span><span>Ü</span><span>Ü</span><span>C</span><span>E</span><span>S</span><span>P</span><span>H</span><span>C</span><span>A</span><span>R</span><span>D</span><span>H</span><span>J</span><span>O</span><span>G</span><span>C</span><span>F</span><span>V</span><span>N</span><span>U</span><span>M</span><span>B</span><span>V</span><span>F</span><span>Ç</span><span>O</span><span>D</span><span>U</span><span>E</span><span>T</span><span>Ü</span><span>N</span><span>E</span><span>M</span><span>O</span><span>Y</span><span>R</span><span>C</span><span>F</span><span>B</span><span>L</span><span>Y</span><span>O</span><span>R</span><span>U</span><span>M</span><span>O</span><span>F</span><span>Z</span><span>E</span></div>
+  <p class="no" style="left:34px;bottom:36px">Weazel News Magazin, FrogEats Rehberi&ensp;<b>10</b></p>
+  <div class="serit"></div>
+</section>
+
+<style>
+.bulmaca{color:var(--siyah)}
+.bulmaca header{position:absolute;inset:0 0 auto;height:104px;background:var(--yesil);color:#fff}
+.bulmaca h2{position:absolute;left:32px;top:8px;font:400 70px/1.2 Anton;white-space:nowrap}
+.bulmaca h2 i{font-style:normal;color:var(--sari)}
+.sudoku{position:absolute;left:34px;top:126px;width:405px;height:405px;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);outline:4px solid var(--siyah)}
+.sudoku span{display:grid;place-items:center;font-size:27px;font-weight:700;border:solid #b9b2ad;border-width:0 1px 1px 0}
+.sudoku span:not(:empty){background:#eef5e8}
+.sudoku span:nth-child(3n):not(:nth-child(9n)){border-right:3px solid var(--siyah)}
+.sudoku span:nth-child(n+19):nth-child(-n+27),.sudoku span:nth-child(n+46):nth-child(-n+54){border-bottom:3px solid var(--siyah)}
+.bulmaca h3{font:400 34px/1.2 Anton;color:var(--yesil);white-space:nowrap}
+.bulmaca .anlat{position:absolute;left:460px;top:118px;width:130px;font-size:15px;line-height:1.38;font-weight:500}
+.bulmaca .anlat p{margin-top:8px}
+.bulmaca .kurbaga{position:absolute;left:456px;top:430px;width:136px;height:102px}
+.bulmaca .av{position:absolute;left:34px;top:552px;width:280px;font-size:15px;line-height:1.38;font-weight:500}
+.bulmaca .av ul{list-style:none;columns:2;margin-top:10px;font-size:18px;font-weight:800;line-height:1.4}
+.harfler{position:absolute;left:336px;top:556px;width:250px;height:250px;display:grid;grid-template-columns:repeat(10,1fr);background:#eef5e8;font-size:18px;font-weight:700}
+.harfler span{display:grid;place-items:center;line-height:1}
+.bulmaca .serit{position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(118deg,var(--yesil) 0 46px,var(--sari) 46px 92px)}
+</style>
+
+<script>
+// Yıldızlar: puan kadarı dolu
+for (const y of document.querySelectorAll('.yildiz[data-puan]')) {
+  y.innerHTML = `★★★★★<i style="width:${y.dataset.puan / 5 * 100}%">★★★★★</i>`;
+}
+// Yıldız dağılımı: 5'ten 1'e, çubuk boyu yüzde
+for (const d of document.querySelectorAll('[data-dagilim]')) {
+  d.innerHTML = d.dataset.dagilim.split(' ').map((v, i) => `<div><span>${5 - i}</span><i><u style="width:${v}%"></u></i></div>`).join('');
+}
+// Night Pub'ın tavanındaki ampuller
+for (const g of document.querySelectorAll('g[fill="#ffcf6a"]')) {
+  let h = '';
+  for (let x = 20; x < 620; x += 40) h += `<circle cx="${x}" cy="${40 + 25 * Math.sin(x / 620 * Math.PI * 2) * -1 + 8}" r="6"/>`;
+  g.innerHTML = h;
+}
+</script>

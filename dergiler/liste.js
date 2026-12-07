@@ -1,6 +1,129 @@
 // Bu dosyayı elle değiştirme, sunucu.mjs üretir.
 window.DERGILER_LISTESI = [
  {
+  "id": "frogeats",
+  "baslik": "FrogEats Rehberi",
+  "sayi": 3,
+  "tarih": "2026-12",
+  "renk": "#0c3b20",
+  "sudoku": {
+   "sayfa": 10,
+   "soru": "600004000389702500100850007710009000820000095000500032900045008004308659000900004",
+   "yer": [
+    5.484,
+    14.651,
+    65.323,
+    47.093
+   ]
+  },
+  "av": {
+   "sayfa": 10,
+   "harfler": "MUOÖHBBITPFGİTARIJRTSZIDLIYOVZTTMKKIIKPAÇAAİIAYFUTÜÜCESPHCARDHJOGCFVNUMBVFÇODUETÜNEMOYRCFBLYORUMOFZE",
+   "yer": [
+    54.194,
+    64.651,
+    40.323,
+    29.07
+   ],
+   "kelimeler": [
+    {
+     "kelime": "FROGEATS",
+     "yer": [
+      5.484,
+      77.542,
+      16.691,
+      2.326
+     ]
+    },
+    {
+     "kelime": "YILDIZ",
+     "yer": [
+      5.484,
+      80.471,
+      10.018,
+      2.326
+     ]
+    },
+    {
+     "kelime": "YORUM",
+     "yer": [
+      5.484,
+      83.399,
+      11.494,
+      2.326
+     ]
+    },
+    {
+     "kelime": "TACO",
+     "yer": [
+      5.484,
+      86.328,
+      8.372,
+      2.326
+     ]
+    },
+    {
+     "kelime": "PUAN",
+     "yer": [
+      5.484,
+      89.257,
+      8.707,
+      2.326
+     ]
+    },
+    {
+     "kelime": "KAHVE",
+     "yer": [
+      29.516,
+      77.542,
+      10.688,
+      2.326
+     ]
+    },
+    {
+     "kelime": "TURTA",
+     "yer": [
+      29.516,
+      80.471,
+      10.257,
+      2.326
+     ]
+    },
+    {
+     "kelime": "GİTAR",
+     "yer": [
+      29.516,
+      83.399,
+      9.388,
+      2.326
+     ]
+    },
+    {
+     "kelime": "MENÜ",
+     "yer": [
+      29.516,
+      86.328,
+      9.241,
+      2.326
+     ]
+    }
+   ]
+  },
+  "kapak": "dergiler/frogeats/1.jpg?v=230fda5a",
+  "sayfalar": [
+   "dergiler/frogeats/1.jpg?v=230fda5a",
+   "dergiler/frogeats/2.jpg?v=631c4186",
+   "dergiler/frogeats/3.jpg?v=310a8a37",
+   "dergiler/frogeats/4.jpg?v=96adc5b5",
+   "dergiler/frogeats/5.jpg?v=2fb18e4a",
+   "dergiler/frogeats/6.jpg?v=c552a754",
+   "dergiler/frogeats/7.jpg?v=8a4a89dc",
+   "dergiler/frogeats/8.jpg?v=1ee4fb1e",
+   "dergiler/frogeats/9.jpg?v=a8ac0aad",
+   "dergiler/frogeats/10.jpg?v=055d9c7a"
+  ]
+ },
+ {
   "id": "yilbasi-ozel",
   "baslik": "Yılbaşı Özel",
   "sayi": 2,
